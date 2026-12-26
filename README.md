@@ -18,13 +18,13 @@
 [![TypeScript](https://img.shields.io/badge/TypeScript-5.x-3178C6?style=flat-square&logo=typescript)](https://typescriptlang.org)
 [![License](https://img.shields.io/badge/License-Private-red?style=flat-square)]()
 
-> **Sistem Monitoring Industrial berbasis Web** — menghubungkan data sensor ABB / RONDS secara real-time ke dashboard SCADA/HMI berbasis browser, dengan Next.js full-stack (Prisma ORM) dan database PostgreSQL.
+> **Web-Based Industrial Monitoring System** — connects ABB / RONDS sensor data in real time to a browser-based SCADA/HMI dashboard, built on full-stack Next.js (Prisma ORM) and a PostgreSQL database.
 
 </div>
 
 ---
 
-## ⚡ Arsitektur Sistem
+## ⚡ System Architecture
 
 ```
 [ ABB / RONDS Smart Sensor ]
@@ -59,12 +59,12 @@
 
 ---
 
-## 🖥️ Halaman & Fitur
+## 🖥️ Pages & Features
 
 | **Overview** | `/dashboard` | KPI cards, Multi-metric trend chart with selector, Machine health logic |
-| **Assets** | `/dashboard/assets` | Inventori aset lengkap + ISO 10816 threshold calculator |
-| **Alarms** | `/dashboard/alerts` | Log alarm aktif + riwayat, ACK & export |
-| **Reports** | `/dashboard/reports` | Generator laporan periodik (harian s/d tahunan) dengan export PDF & CSV |
+| **Assets** | `/dashboard/assets` | Complete asset inventory + ISO 10816 threshold calculator |
+| **Alarms** | `/dashboard/alerts` | Active alarm log + history, ACK & export |
+| **Reports** | `/dashboard/reports` | Periodic report generator (daily to yearly) with PDF & CSV export |
 | **Config** | `/dashboard/settings` | Admin-only User Management, API Key configuration, API docs |
 | **Login** | `/login` | High-contrast industrial splash screen + JWT Auth |
 
@@ -72,20 +72,20 @@
 
 ## 🚀 Quick Start
 
-Lihat [SETUP.md](./SETUP.md) untuk panduan lengkap setup backend + database.
+See [SETUP.md](./SETUP.md) for the complete backend + database setup guide.
 
 ```bash
-# 1. Jalankan backend terlebih dahulu (port 3001)
+# 1. Start the backend first (port 3001)
 cd ../ptts-iot-backend && npm run start:dev
 
-# 2. Install dependencies frontend
+# 2. Install frontend dependencies
 npm install
 
-# 3. Jalankan development server (port 3000)
+# 3. Start the development server (port 3000)
 npm run dev
 ```
 
-Buka [http://localhost:3000](http://localhost:3000). Sistem akan otomatis redirect ke `/login`.
+Open [http://localhost:3000](http://localhost:3000). The app automatically redirects to `/login`.
 
 **Default Credentials:**
 | Username | Password | Role |
@@ -96,9 +96,9 @@ Buka [http://localhost:3000](http://localhost:3000). Sistem akan otomatis redire
 
 ---
 
-## 🔌 Integrasi Backend
+## 🔌 Backend Integration
 
-Dashboard ini terhubung ke **NestJS backend** yang berjalan di `localhost:3001`. Semua API route Next.js berfungsi sebagai proxy ke backend dengan retry logic otomatis.
+This dashboard connects to the **NestJS backend** running at `localhost:3001`. All Next.js API routes act as proxies to the backend with automatic retry logic.
 
 ```env
 # .env.local
@@ -107,46 +107,46 @@ NEXT_PUBLIC_API_BASE_URL=http://localhost:3001
 
 ### Endpoint Backend (NestJS):
 
-| Method | Endpoint | Deskripsi |
+| Method | Endpoint | Description |
 |---|---|---|
 | `GET` | `/api/dashboard` | Telemetry aggregation + KPI + system status |
-| `GET` | `/api/config` | Baca API Key tersimpan |
-| `POST` | `/api/config` | Simpan API Key |
-| `GET` | `/api/reports?period={period}` | Data agregat per periode |
+| `GET` | `/api/config` | Read the stored API Key |
+| `POST` | `/api/config` | Save the API Key |
+| `GET` | `/api/reports?period={period}` | Aggregated data per period |
 | `PATCH` | `/api/alarms/{id}/ack` | Acknowledge alarm |
-| `GET` | `/api/assets/{id}` | Detail aset |
-| `PUT` | `/api/assets/{id}` | Update data aset |
+| `GET` | `/api/assets/{id}` | Asset details |
+| `PUT` | `/api/assets/{id}` | Update asset data |
 
-> Period yang valid: `daily`, `weekly`, `monthly`, `3months`, `6months`, `12months`
+> Valid periods: `daily`, `weekly`, `monthly`, `3months`, `6months`, `12months`
 
 ---
 
-## 📁 Struktur Proyek
+## 📁 Project Structure
 
 ```
 /
-├── src/                  ← Kode produksi
+├── src/                  ← Production code
 │   ├── app/              ← Next.js App Router
-│   │   ├── api/          ← Proxy routes ke NestJS backend
+│   │   ├── api/          ← Proxy routes to the NestJS backend
 │   │   │   ├── dashboard/route.ts
 │   │   │   ├── config/route.ts
 │   │   │   └── reports/route.ts
-│   │   └── dashboard/    ← Halaman SCADA
-│   ├── components/       ← Komponen UI modular
+│   │   └── dashboard/    ← SCADA pages
+│   ├── components/       ← Modular UI components
 │   └── lib/
 │       ├── apiClient.ts  ← Centralized data service layer
-│       ├── types.ts      ← Semua TypeScript interfaces
+│       ├── types.ts      ← All TypeScript interfaces
 │       └── session.ts    ← JWT session handler
-├── SETUP.md              ← Panduan setup lengkap (DB, backend, frontend)
-├── ARCHITECTURE.md       ← Spesifikasi arsitektur sistem
-└── CHANGELOG.md          ← Riwayat perubahan
+├── SETUP.md              ← Complete setup guide (DB, backend, frontend)
+├── ARCHITECTURE.md       ← System architecture specification
+└── CHANGELOG.md          ← Change history
 ```
 
 ---
 
-## 🛠️ Stack Teknologi
+## 🛠️ Technology Stack
 
-| Layer | Teknologi |
+| Layer | Technology |
 |---|---|
 | **Frontend** | Next.js 16, TypeScript, Tailwind CSS |
 | **Chart** | Recharts (drill-down zoom support) |
@@ -160,11 +160,11 @@ NEXT_PUBLIC_API_BASE_URL=http://localhost:3001
 
 ## 📊 Report Generator
 
-Fitur laporan otomatis berstandar **PT Prima Tekindo Tirta Sejahtera**:
+Automated reporting feature following the **PT Prima Tekindo Tirta Sejahtera** standard:
 
-- **Periode**: 1 hari, 7 hari, 30 hari, 3 bulan, 6 bulan, 12 bulan
-- **Isi Laporan**: AVG/MAX suhu & getaran per aset, uptime %, jumlah alarm
-- **Sumber Data**: Agregasi real-time dari PostgreSQL via NestJS
+- **Periods**: 1 day, 7 days, 30 days, 3 months, 6 months, 12 months
+- **Report Contents**: AVG/MAX temperature & vibration per asset, uptime %, alarm count
+- **Data Source**: Real-time aggregation from PostgreSQL via NestJS
 - **Export**: PDF (via print) + CSV (UTF-8, Excel-compatible)
 
 ---
@@ -172,28 +172,28 @@ Fitur laporan otomatis berstandar **PT Prima Tekindo Tirta Sejahtera**:
 ## 🗃️ Database Schema
 
 ```sql
-assets       — Registri aset dengan status real-time
-telemetry    — Time-series data suhu & getaran
-alarm        — Log alarm dengan status acknowledged
-system_config — Konfigurasi API keys & pengaturan sistem
+assets       — Asset registry with real-time status
+telemetry    — Time-series temperature & vibration data
+alarm        — Alarm log with acknowledged status
+system_config — API key configuration & system settings
 ```
 
-Detail lengkap di [SETUP.md](./SETUP.md#database-schema).
+Full details in [SETUP.md](./SETUP.md#database-schema).
 
 ---
 
-## 🔐 Keamanan
+## 🔐 Security
 
-- Session JWT dengan expiry 60 menit
-- Cookie `httpOnly` — tidak dapat diakses JavaScript
+- JWT session with a 60-minute expiry
+- `httpOnly` cookie — not accessible to JavaScript
 - Scrypt industrial-grade password hashing
 - SQL Injection protection via TypeORM parameterized queries
-- CORS dikonfigurasi eksplisit — hanya origin yang diizinkan
-- Semua data mengalir melalui API layer — **tidak ada akses DB langsung dari Frontend**
+- CORS is explicitly configured — only allowed origins are accepted
+- All data flows through the API layer — **no direct DB access from the frontend**
 
 ---
 
-## 🔗 Referensi API Eksternal
+## 🔗 External API References
 
 - [ABB Ability Condition Monitoring API](https://api.conditionmonitoring.motion.abb.com/swagger/index.html?urls.primaryName=Cloud+Interface+for+ABB+Ability+Condition+Monitoring+for+powertrains+account)
 - [ISO 10816-3 Vibration Standard](https://www.iso.org/standard/17588.html)
