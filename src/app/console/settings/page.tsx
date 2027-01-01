@@ -33,7 +33,14 @@ export default function SettingsPage() {
     async function init() {
       try {
         const session = await apiClient.getCurrentSession();
-        if (session?.role) setCurrentUserRole(session.role.toLowerCase());
+        const role = session?.success ? session.role : undefined;
+        setCurrentUserRole(role ?? "operator");
+        if (role !== "admin") {
+          setTab("swagger");
+          setSavedKeys([]);
+          setNotifications({ telegramToken: "", telegramChatId: "", whatsappApiUrl: "", whatsappToken: "", isNotifyEnabled: true });
+          return;
+        }
         const cfg = await apiClient.getConfig();
         if (cfg.apiKeys) setSavedKeys(cfg.apiKeys);
         if (cfg.notifications) setNotifications(cfg.notifications);
@@ -85,9 +92,9 @@ export default function SettingsPage() {
             <section className="flex flex-wrap gap-px bg-[var(--border-dim)] border border-[var(--border-dim)]">
               {[
                 { id: "swagger", label: "Registry Docs" },
-                { id: "api",     label: "Link Protocols" },
+                { id: "api",     label: "Link Protocols", adminOnly: true },
                 { id: "users",   label: "Access Control", adminOnly: true },
-                { id: "notifications", label: "Relay Config" }
+                { id: "notifications", label: "Relay Config", adminOnly: true }
               ].filter(t => !t.adminOnly || currentUserRole === 'admin').map(t => (
                 <button key={t.id} onClick={() => setTab(t.id as any)}
                   className={`px-8 py-4 text-[10px] font-bold tracking-[0.3em] uppercase transition-all ${tab === t.id ? "bg-white text-black" : "bg-black text-[var(--text-muted)] hover:text-white"}`}>
@@ -124,7 +131,7 @@ export default function SettingsPage() {
                 </div>
               )}
 
-              {tab === "api" && (
+              {currentUserRole === "admin" && tab === "api" && (
                 <div className="border border-[var(--border-dim)] bg-[#0a0a0a] p-12 space-y-10">
                   <div className="space-y-1">
                     <h2 className="text-[20px] font-bold text-white tracking-tight">Active Link Protocols</h2>
@@ -150,7 +157,7 @@ export default function SettingsPage() {
                 </div>
               )}
 
-              {tab === "users" && (
+              {currentUserRole === "admin" && tab === "users" && (
                  <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
                    <div className="border border-[var(--border-dim)] bg-[#0a0a0a] p-6 space-y-6">
                       <h2 className="text-[20px] font-bold text-white tracking-tight">Provisioning</h2>
@@ -194,7 +201,7 @@ export default function SettingsPage() {
                  </div>
               )}
 
-              {tab === "notifications" && (
+              {currentUserRole === "admin" && tab === "notifications" && (
                 <div className="border border-[var(--border-dim)] bg-[#0a0a0a] p-12 space-y-10">
                    <div className="flex items-center justify-between">
                       <div className="space-y-1">
