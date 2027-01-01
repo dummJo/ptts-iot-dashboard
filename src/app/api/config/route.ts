@@ -5,7 +5,7 @@ import { encryptData, decryptData } from '@/lib/security';
 
 export async function GET() {
   try {
-    const auth = await requireAuth();
+    const auth = await requireAuth('admin');
     if (!auth.authenticated) return auth.response;
     const config = await prisma.systemConfig.findUnique({
       where: { id: 1 }
